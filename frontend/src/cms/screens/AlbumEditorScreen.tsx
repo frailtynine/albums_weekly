@@ -162,7 +162,7 @@ export default function AlbumEditorScreen() {
             fullWidth
           />
         </Stack>
-        <RichTextEditor value={albumDraft.text} onChange={(text) => patchAlbumDraft({ text })} />
+        <RichTextEditor value={albumDraft.text} onChange={(text) => patchAlbumDraft({ text })} charLimit={4000} />
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
           <TextField
             label="Autofill URL"

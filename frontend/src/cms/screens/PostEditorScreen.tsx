@@ -117,7 +117,7 @@ export default function PostEditorScreen() {
           onChange={(event) => patchPostDraft({ title: event.target.value })}
           fullWidth
         />
-        <RichTextEditor value={postDraft.text} onChange={(text) => patchPostDraft({ text })} charLimit={500} minHeight={300} />
+        <RichTextEditor value={postDraft.text} onChange={(text) => patchPostDraft({ text })} charLimit={4000} minHeight={300} />
         <AlbumSelectionPanel
           availableAlbums={availableAlbums}
           selectedAlbums={selectedAlbums}
