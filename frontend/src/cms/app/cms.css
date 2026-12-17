@@ -59,6 +59,28 @@
   color: #88f7d2;
 }
 
+.cms-editor .ProseMirror h1,
+.cms-editor .ProseMirror h2,
+.cms-editor .ProseMirror h3 {
+  margin: 20px 0 10px;
+  line-height: 1.25;
+}
+
+.cms-editor .ProseMirror h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.cms-editor .ProseMirror h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.cms-editor .ProseMirror h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
 @media (max-width: 899px) {
   .cms-frame {
     grid-template-columns: 1fr;

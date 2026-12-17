@@ -11,19 +11,23 @@ interface RichTextEditorProps {
   onChange: (nextValue: string) => void;
   charLimit?: number;
   youtube?: boolean;
+  headings?: boolean;
   minHeight?: number;
 }
+
+const HEADING_LEVELS = [1, 2, 3] as const;
 
 export default function RichTextEditor({
   value,
   onChange,
   charLimit = 4000,
   youtube = false,
+  headings = false,
   minHeight = 260,
 }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({ heading: { levels: [...HEADING_LEVELS] } }),
       Link.configure({ openOnClick: false, autolink: false }),
       CharacterCount.configure({ limit: charLimit }),
       Youtube.configure({ controls: false, nocookie: true, width: 548, height: 331 }),
@@ -73,6 +77,23 @@ export default function RichTextEditor({
   return (
     <Card sx={{ p: 2 }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} useFlexGap flexWrap="wrap" alignItems={{ sm: 'center' }}>
+        {headings && (
+          <>
+            {HEADING_LEVELS.map((level) => (
+              <Chip
+                key={level}
+                label={`H${level}`}
+                color={editor.isActive('heading', { level }) ? 'primary' : 'default'}
+                onClick={() => editor.chain().focus().toggleHeading({ level }).run()}
+              />
+            ))}
+            <Chip
+              label="Text"
+              color={editor.isActive('paragraph') ? 'primary' : 'default'}
+              onClick={() => editor.chain().focus().setParagraph().run()}
+            />
+          </>
+        )}
         <Chip label="Bold" onClick={() => editor.chain().focus().toggleBold().run()} />
         <Chip label="Italic" onClick={() => editor.chain().focus().toggleItalic().run()} />
         <Chip label="Link" onClick={promptLink} />

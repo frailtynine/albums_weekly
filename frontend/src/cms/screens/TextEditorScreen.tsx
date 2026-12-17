@@ -87,7 +87,7 @@ export default function TextEditorScreen() {
           onChange={(event) => patchTextDraft({ title: event.target.value })}
           fullWidth
         />
-        <RichTextEditor value={textDraft.content} onChange={(content) => patchTextDraft({ content })} charLimit={80000} youtube />
+        <RichTextEditor value={textDraft.content} onChange={(content) => patchTextDraft({ content })} charLimit={80000} youtube headings />
       </Stack>
     </EntityFormScaffold>
   );

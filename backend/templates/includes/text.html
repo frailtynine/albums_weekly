@@ -25,7 +25,7 @@
     </div>
     <div class="col-12 col-md-8" style="padding-left: 1.25rem">
       {% if view_name != 'text_detail' %}
-        {{ object.content|safe|truncatewords_html:60 }}
+        <div class="article-content">{{ object.content|safe|truncatewords_html:60 }}</div>
         <div class="row" style="margin-top: 0.25rem">
           <div class="col d-flex">
             <a href="{% url 'text_detail' object.id %}" class="d-flex text-decoration-none text-reset align-items-center">
@@ -35,7 +35,7 @@
           </div>
         </div>
       {% else %}
-        {{ object.content|safe }}
+        <div class="article-content">{{ object.content|safe }}</div>
       {% endif %}
     </div>
   </div>
